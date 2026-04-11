@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transferir - Mi Plata</title>
+    <link rel="stylesheet" href="operaciones.css">
+</head>
+<body>
+    <header class="header-op" style="width:100%;">
+        <a href="dashboard.html" class="btn-volver">←</a>
+        <span class="titulo-op">↔️ Transferir dinero</span>
+    </header>
+
+    <div class="saldo-mini">
+        <span class="saldo-mini-etiqueta">Saldo disponible</span>
+        <span class="saldo-mini-monto" id="saldo-mini">$0</span>
+    </div>
+
+    <div class="contenedor-form">
+        <div class="caja-form">
+            <!-- FORMULARIO -->
+            <div id="form-seccion">
+                <div class="icono-operacion">↔️</div>
+                <h2 class="titulo-form">Transferir dinero</h2>
+                <p class="desc-form">Envía dinero a otra cuenta de forma segura e inmediata</p>
+
+                <div class="alerta-error" id="alerta-error"></div>
+
+                <div class="campo">
+                    <label for="cuenta-destino">Número de cuenta destino</label>
+                    <input type="text" id="cuenta-destino" placeholder="Ej: MP-123456">
+                </div>
+
+                <div class="campo">
+                    <label for="nombre-destino">Nombre del beneficiario</label>
+                    <input type="text" id="nombre-destino" placeholder="Nombre completo">
+                </div>
+
+                <div class="campo">
+                    <label for="banco-destino">Banco destino</label>
+                    <select id="banco-destino">
+                        <option value="miplata">Mi Plata</option>
+                        <option value="bancolombia">Bancolombia</option>
+                        <option value="davivienda">Davivienda</option>
+                        <option value="bbva">BBVA</option>
+                        <option value="nequi">Nequi</option>
+                        <option value="daviplata">Daviplata</option>
+                        <option value="otro">Otro banco</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="monto">Monto a transferir</label>
+                    <div class="prefijo-input">
+                        <span>$</span>
+                        <input type="number" id="monto" placeholder="0" min="1000">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="descripcion">Descripción (opcional)</label>
+                    <input type="text" id="descripcion" placeholder="Ej: Pago arriendo">
+                </div>
+
+                <button class="boton-op" id="btn-transferir">Confirmar transferencia</button>
+            </div>
+
+            <!-- RESULTADO -->
+            <div class="resultado-exito" id="resultado-seccion">
+                <span class="check-icon">✅</span>
+                <h3>¡Transferencia exitosa!</h3>
+                <p>El dinero fue enviado correctamente al destinatario.</p>
+                <div class="detalle-transaccion" id="detalle-retiro"></div>
+                <a href="dashboard.html" class="btn-volver-inicio">Volver al inicio</a>
+                <button class="btn-nueva-op" onclick="nuevaOperacion()">Hacer otra transferencia</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="logica-operaciones.js"></script>
+    <script>
+        configurarOperacion({
+            tipo: 'Transferencia',
+            icono: '↔️',
+            esEntrada: false,
+            campoMonto: 'monto',
+            btnConfirmar: 'btn-transferir',
+            maxMonto: null,
+            validacionExtra: () => {
+                const cuenta = document.getElementById('cuenta-destino').value.trim();
+                const nombre = document.getElementById('nombre-destino').value.trim();
+                if (!cuenta) return 'Por favor ingresa el número de cuenta destino.';
+                if (!nombre) return 'Por favor ingresa el nombre del beneficiario.';
+                return null;
+            },
+            detalleExtra: () => {
+                const nombre = document.getElementById('nombre-destino').value.trim();
+                const cuenta = document.getElementById('cuenta-destino').value.trim();
+                const banco = document.getElementById('banco-destino').options[document.getElementById('banco-destino').selectedIndex].text;
+                const desc = document.getElementById('descripcion').value.trim();
+                return `
+                    <div class="detalle-fila"><span>Beneficiario</span><span>${nombre}</span></div>
+                    <div class="detalle-fila"><span>Cuenta</span><span>${cuenta}</span></div>
+                    <div class="detalle-fila"><span>Banco</span><span>${banco}</span></div>
+                    ${desc ? `<div class="detalle-fila"><span>Descripción</span><span>${desc}</span></div>` : ''}
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

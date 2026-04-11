@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil - Mi Plata</title>
+    <link rel="stylesheet" href="operaciones.css">
+</head>
+<body>
+    <header class="header-op" style="width:100%;">
+        <a href="dashboard.html" class="btn-volver">←</a>
+        <span class="titulo-op">👤 Mi perfil</span>
+    </header>
+
+    <div class="saldo-mini">
+        <span class="saldo-mini-etiqueta">Saldo disponible</span>
+        <span class="saldo-mini-monto" id="saldo-mini">$0</span>
+    </div>
+
+    <div class="seccion-perfil">
+
+        <!-- TARJETA AVATAR -->
+        <div class="tarjeta-perfil">
+            <div class="perfil-avatar" id="perfil-inicial">?</div>
+            <div class="perfil-nombre" id="perfil-nombre-display">--</div>
+            <div class="perfil-tipo" id="perfil-tipo-display">--</div>
+
+            <!-- DATOS PERSONALES -->
+            <div class="subtitulo-seccion">📋 Datos personales</div>
+
+            <div class="campo-perfil">
+                <label>Documento</label>
+                <input type="text" id="campo-documento" readonly style="background:#f0f0f0; color:#888;">
+            </div>
+            <div class="campo-perfil">
+                <label>Nombre completo</label>
+                <input type="text" id="campo-nombre" placeholder="Nombre completo">
+            </div>
+            <div class="campo-perfil">
+                <label>Celular</label>
+                <input type="tel" id="campo-celular" placeholder="3001234567">
+            </div>
+            <div class="campo-perfil">
+                <label>Usuario</label>
+                <input type="text" id="campo-usuario" readonly style="background:#f0f0f0; color:#888;">
+            </div>
+            <div class="campo-perfil">
+                <label>Tipo de cliente</label>
+                <input type="text" id="campo-tipo" readonly style="background:#f0f0f0; color:#888;">
+            </div>
+            <div class="campo-perfil">
+                <label>Nivel de riesgo crediticio</label>
+                <input type="text" id="campo-riesgo" readonly style="background:#f0f0f0; color:#888;">
+            </div>
+            <div class="campo-perfil">
+                <label>No. de cuenta</label>
+                <input type="text" id="campo-cuenta" readonly style="background:#f0f0f0; color:#888;">
+            </div>
+
+            <div id="alerta-perfil" style="display:none; margin-top:12px; padding:10px; border-radius:8px; font-size:0.85rem;"></div>
+
+            <button class="boton-op" onclick="guardarPerfil()" style="margin-top:16px;">Guardar cambios</button>
+
+            <!-- CAMBIO DE CONTRASEÑA -->
+            <div class="subtitulo-seccion">🔐 Cambiar contraseña</div>
+
+            <div class="campo-perfil">
+                <label>Contraseña actual</label>
+                <input type="password" id="clave-actual" placeholder="Tu contraseña actual">
+            </div>
+            <div class="campo-perfil">
+                <label>Nueva contraseña</label>
+                <input type="password" id="clave-nueva" placeholder="Mínimo 6 caracteres">
+            </div>
+            <div class="campo-perfil">
+                <label>Confirmar nueva contraseña</label>
+                <input type="password" id="clave-confirmar" placeholder="Repite la nueva contraseña">
+            </div>
+
+            <div id="alerta-clave" style="display:none; margin-top:12px; padding:10px; border-radius:8px; font-size:0.85rem;"></div>
+
+            <button class="boton-op" onclick="cambiarClave()" style="margin-top:8px;">Cambiar contraseña</button>
+        </div>
+    </div>
+
+    <script>
+        const sesion = JSON.parse(localStorage.getItem('sesionActiva'));
+        if (!sesion) window.location.href = 'ingreso.html';
+
+        function formatearCOP(num) {
+            return new Intl.NumberFormat('es-CO').format(num);
+        }
+
+        function cargarPerfil() {
+            const datos = JSON.parse(localStorage.getItem('usuarioRegistrado'));
+            if (!datos) return;
+
+            document.getElementById('saldo-mini').textContent = '$' + formatearCOP(datos.saldo || 0);
+            document.getElementById('perfil-inicial').textContent = (datos.nombre || 'U').charAt(0).toUpperCase();
+            document.getElementById('perfil-nombre-display').textContent = datos.nombre || '--';
+            document.getElementById('perfil-tipo-display').textContent =
+                datos.tipoCliente === 'premium' ? '⭐ Cliente Premium' : '👤 Cliente Básico';
+
+            document.getElementById('campo-documento').value = datos.documento || '';
+            document.getElementById('campo-nombre').value = datos.nombre || '';
+            document.getElementById('campo-celular').value = datos.celular || '';
+            document.getElementById('campo-usuario').value = datos.usuario || '';
+            document.getElementById('campo-tipo').value =
+                datos.tipoCliente === 'premium' ? 'Premium' : 'Básico';
+            document.getElementById('campo-riesgo').value =
+                datos.riesgo ? datos.riesgo.charAt(0).toUpperCase() + datos.riesgo.slice(1) : '--';
+            document.getElementById('campo-cuenta').value = 'MP-' + (datos.documento || '000000').slice(-6);
+        }
+
+        function mostrarAlerta(idAlerta, mensaje, tipo) {
+            const el = document.getElementById(idAlerta);
+            el.textContent = mensaje;
+            el.style.display = 'block';
+            if (tipo === 'exito') {
+                el.style.background = '#fce4ef';
+                el.style.color = '#7B1040';
+                el.style.border = '1px solid #F7A8C8';
+            } else {
+                el.style.background = '#fdf2f2';
+                el.style.color = '#e74c3c';
+                el.style.border = '1px solid #facaca';
+            }
+            setTimeout(() => { el.style.display = 'none'; }, 3000);
+        }
+
+        function guardarPerfil() {
+            const datos = JSON.parse(localStorage.getItem('usuarioRegistrado'));
+            if (!datos) return;
+
+            const nombre = document.getElementById('campo-nombre').value.trim();
+            const celular = document.getElementById('campo-celular').value.trim();
+
+            if (!nombre) {
+                mostrarAlerta('alerta-perfil', 'El nombre no puede estar vacío.', 'error');
+                return;
+            }
+
+            const regexCelular = /^3\d{9}$/;
+            if (!regexCelular.test(celular)) {
+                mostrarAlerta('alerta-perfil', 'Ingresa un número de celular válido (ej: 3001234567).', 'error');
+                return;
+            }
+
+            datos.nombre = nombre;
+            datos.celular = celular;
+            localStorage.setItem('usuarioRegistrado', JSON.stringify(datos));
+
+            const sesionActual = JSON.parse(localStorage.getItem('sesionActiva'));
+            if (sesionActual) {
+                sesionActual.nombre = nombre;
+                sesionActual.celular = celular;
+                localStorage.setItem('sesionActiva', JSON.stringify(sesionActual));
+            }
+
+            cargarPerfil();
+            mostrarAlerta('alerta-perfil', '✅ Perfil actualizado correctamente.', 'exito');
+        }
+
+        function cambiarClave() {
+            const datos = JSON.parse(localStorage.getItem('usuarioRegistrado'));
+            if (!datos) return;
+
+            const actual = document.getElementById('clave-actual').value;
+            const nueva = document.getElementById('clave-nueva').value;
+            const confirmar = document.getElementById('clave-confirmar').value;
+
+            if (actual !== datos.clave) {
+                mostrarAlerta('alerta-clave', 'La contraseña actual es incorrecta.', 'error');
+                return;
+            }
+            if (nueva.length < 6) {
+                mostrarAlerta('alerta-clave', 'La nueva contraseña debe tener al menos 6 caracteres.', 'error');
+                return;
+            }
+            if (nueva !== confirmar) {
+                mostrarAlerta('alerta-clave', 'Las contraseñas nuevas no coinciden.', 'error');
+                return;
+            }
+
+            datos.clave = nueva;
+            localStorage.setItem('usuarioRegistrado', JSON.stringify(datos));
+
+            document.getElementById('clave-actual').value = '';
+            document.getElementById('clave-nueva').value = '';
+            document.getElementById('clave-confirmar').value = '';
+
+            mostrarAlerta('alerta-clave', '✅ Contraseña cambiada exitosamente.', 'exito');
+        }
+
+        cargarPerfil();
+    </script>
+</body>
+</html>

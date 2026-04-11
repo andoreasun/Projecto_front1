@@ -1,0 +1,211 @@
+:root {
+    --rosa-principal: #FF2D8A;
+    --rosa-oscuro: #D4206F;
+    --rosa-claro: #F7A8C8;
+    --vino: #7B1040;
+    --gris-fondo: #fdf0f6;
+    --gris-input: #f7eef4;
+    --blanco: #ffffff;
+    --rojo-alerta: #e74c3c;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--gris-fondo);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+#pantalla-ingreso {
+    width: 100%;
+    max-width: 400px;
+    padding: 20px;
+}
+
+.caja-formulario {
+    background-color: var(--blanco);
+    padding: 40px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(255, 45, 138, 0.1);
+    text-align: center;
+}
+
+.logotipo-mini {
+    background-color: var(--rosa-principal);
+    color: white;
+    width: fit-content;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+h2 { color: var(--rosa-principal); margin: 10px 0; }
+
+.subtitulo { color: #666; font-size: 0.9rem; margin-bottom: 20px; }
+
+.alerta-intentos {
+    display: none;
+    background-color: #fdf2f2;
+    color: var(--rojo-alerta);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-bottom: 20px;
+    border: 1px solid #facaca;
+    animation: fadeIn 0.3s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.grupo-entrada {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.grupo-entrada label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.grupo-entrada input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background-color: var(--gris-input);
+    box-sizing: border-box;
+    font-size: 1rem;
+    transition: border-color 0.3s;
+}
+
+.grupo-entrada input:focus {
+    outline: none;
+    border-color: var(--rosa-principal);
+}
+
+.boton-entrar {
+    background-color: var(--rosa-principal);
+    color: white;
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.boton-entrar:hover { background-color: var(--rosa-oscuro); }
+
+.enlace-ayuda {
+    margin-top: 25px;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.enlace-ayuda a {
+    color: var(--rosa-principal);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.enlace-ayuda a:hover { text-decoration: underline; }
+.enlace-ayuda p { color: #666; margin-top: 10px; }
+
+/* ===================== MODAL RECUPERAR ===================== */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.45);
+    z-index: 999;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-overlay.activo {
+    display: flex;
+    animation: fadeIn 0.25s ease;
+}
+
+.modal-caja {
+    background: white;
+    border-radius: 20px;
+    padding: 35px 30px;
+    max-width: 370px;
+    width: 100%;
+    position: relative;
+    box-shadow: 0 20px 50px rgba(255, 45, 138, 0.15);
+    text-align: center;
+}
+
+.modal-cerrar {
+    position: absolute;
+    top: 15px;
+    right: 18px;
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #999;
+    padding: 4px 8px;
+    border-radius: 6px;
+    transition: background 0.2s;
+}
+
+.modal-cerrar:hover { background: #f0f0f0; color: #333; }
+.modal-icono { font-size: 2.5rem; margin-bottom: 10px; }
+
+.modal-caja h3 {
+    color: var(--rosa-principal);
+    margin: 0 0 8px;
+    font-size: 1.4rem;
+}
+
+.modal-desc { color: #666; font-size: 0.88rem; margin-bottom: 20px; }
+
+.boton-modal {
+    background-color: var(--rosa-principal);
+    color: white;
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s;
+    margin-top: 5px;
+}
+
+.boton-modal:hover { background-color: var(--rosa-oscuro); }
+
+.alerta-exito {
+    background: #fce4ef;
+    color: var(--vino);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    border: 1px solid var(--rosa-claro);
+}
+
+.alerta-error-modal {
+    background: #fdf2f2;
+    color: var(--rojo-alerta);
+    padding: 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    margin-top: 15px;
+    border: 1px solid #facaca;
+}

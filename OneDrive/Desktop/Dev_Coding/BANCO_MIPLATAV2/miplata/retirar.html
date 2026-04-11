@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirar - Mi Plata</title>
+    <link rel="stylesheet" href="operaciones.css">
+</head>
+<body>
+    <header class="header-op" style="width:100%;">
+        <a href="dashboard.html" class="btn-volver">←</a>
+        <span class="titulo-op">💸 Retirar dinero</span>
+    </header>
+
+    <div class="saldo-mini">
+        <span class="saldo-mini-etiqueta">Saldo disponible</span>
+        <span class="saldo-mini-monto" id="saldo-mini">$0</span>
+    </div>
+
+    <div class="contenedor-form">
+        <div class="caja-form">
+            <!-- FORMULARIO -->
+            <div id="form-seccion">
+                <div class="icono-operacion">💸</div>
+                <h2 class="titulo-form">¿Cuánto quieres retirar?</h2>
+                <p class="desc-form">Recuerda que el monto máximo por retiro es $2.000.000</p>
+
+                <div class="alerta-error" id="alerta-error"></div>
+
+                <div class="campo">
+                    <label for="monto">Monto a retirar</label>
+                    <div class="prefijo-input">
+                        <span>$</span>
+                        <input type="number" id="monto" placeholder="0" min="1000" max="2000000">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="tipo-retiro">Tipo de retiro</label>
+                    <select id="tipo-retiro">
+                        <option value="cajero">Cajero automático</option>
+                        <option value="ventanilla">Ventanilla</option>
+                        <option value="corresponsal">Corresponsal bancario</option>
+                    </select>
+                </div>
+
+                <button class="boton-op" id="btn-retirar">Confirmar retiro</button>
+            </div>
+
+            <!-- RESULTADO -->
+            <div class="resultado-exito" id="resultado-seccion">
+                <span class="check-icon">✅</span>
+                <h3>¡Retiro exitoso!</h3>
+                <p>Tu dinero ha sido procesado correctamente.</p>
+                <div class="detalle-transaccion" id="detalle-retiro"></div>
+                <a href="dashboard.html" class="btn-volver-inicio">Volver al inicio</a>
+                <button class="btn-nueva-op" onclick="nuevaOperacion()">Hacer otro retiro</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="logica-operaciones.js"></script>
+    <script>
+        configurarOperacion({
+            tipo: 'Retiro',
+            icono: '💸',
+            esEntrada: false,
+            campoMonto: 'monto',
+            btnConfirmar: 'btn-retirar',
+            maxMonto: 2000000,
+            detalleExtra: () => `<div class="detalle-fila"><span>Tipo de retiro</span><span>${document.getElementById('tipo-retiro').options[document.getElementById('tipo-retiro').selectedIndex].text}</span></div>`
+        });
+    </script>
+</body>
+</html>

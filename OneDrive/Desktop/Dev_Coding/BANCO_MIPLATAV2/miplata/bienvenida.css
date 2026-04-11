@@ -1,0 +1,99 @@
+:root {
+    --rosa-principal: #FF2D8A;
+    --rosa-oscuro: #D4206F;
+    --rosa-claro: #F7A8C8;
+    --vino: #7B1040;
+    --blanco: #ffffff;
+    --sombra-tarjeta: rgba(255, 255, 255, 0.15);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--rosa-principal);
+}
+
+.contenedor-bienvenida {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    color: var(--blanco);
+    text-align: center;
+}
+
+.logo-mp {
+    background-color: var(--blanco);
+    color: var(--rosa-principal);
+    width: 80px;
+    height: 80px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    font-weight: bold;
+    margin: 0 auto 15px;
+}
+
+h1 { font-size: 2.5rem; margin: 0; }
+.subtitulo { margin-bottom: 40px; opacity: 0.9; }
+
+.lista-beneficios { width: 100%; max-width: 350px; }
+
+.tarjeta-beneficio {
+    background: var(--sombra-tarjeta);
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    padding: 15px;
+    margin-bottom: 12px;
+    text-align: left;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.icono-fondo {
+    background: rgba(255, 255, 255, 0.2);
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+}
+
+.info-texto strong { display: block; font-size: 1rem; }
+.info-texto p { margin: 2px 0 0; font-size: 0.8rem; opacity: 0.8; }
+
+.btn-iniciar-sesion {
+    display: block;
+    background: var(--blanco);
+    color: var(--rosa-principal);
+    text-decoration: none;
+    padding: 18px;
+    border-radius: 12px;
+    font-weight: bold;
+    width: 100%;
+    max-width: 300px;
+    margin: 30px auto 10px;
+    font-size: 1.1rem;
+}
+
+.ayuda-texto { font-size: 0.8rem; opacity: 0.7; }
+
+.seccion-intro, .tarjeta-beneficio, .pie-bienvenida {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.mostrar-elemento {
+    opacity: 1;
+    transform: translateY(0);
+}

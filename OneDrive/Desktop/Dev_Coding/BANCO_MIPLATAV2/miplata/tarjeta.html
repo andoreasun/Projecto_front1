@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta de Crédito - Mi Plata</title>
+    <link rel="stylesheet" href="operaciones.css">
+</head>
+<body>
+    <header class="header-op" style="width:100%;">
+        <a href="dashboard.html" class="btn-volver">←</a>
+        <span class="titulo-op">💳 Tarjeta de crédito</span>
+    </header>
+
+    <div class="saldo-mini">
+        <span class="saldo-mini-etiqueta">Cupo disponible</span>
+        <span class="saldo-mini-monto" id="cupo-display">$0</span>
+    </div>
+
+    <div class="contenedor-form">
+        <div class="caja-form">
+
+            <!-- FORMULARIO -->
+            <div id="form-seccion">
+
+                <!-- VISUAL TARJETA -->
+                <div class="tarjeta-credito-visual">
+                    <div class="tc-numero" id="tc-numero">MP •••• •••• 0000</div>
+                    <div class="tc-info">
+                        <div class="tc-titular">
+                            <span>Titular</span>
+                            <strong id="tc-titular">--</strong>
+                        </div>
+                        <div class="tc-cupo">
+                            <span>Cupo total</span>
+                            <strong id="tc-cupo-total">$0</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="icono-operacion">🛍️</div>
+                <h2 class="titulo-form">Realizar compra</h2>
+                <p class="desc-form">Financia tu compra en cuotas con las tasas de MiPlata</p>
+
+                <!-- TABLA DE TASAS -->
+                <div style="background:#fce4ef; border-radius:12px; padding:14px; margin-bottom:20px;">
+                    <div style="font-weight:700; font-size:0.85rem; color:#7B1040; margin-bottom:10px;">📊 Tasas de interés</div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding:5px 0; border-bottom:1px solid #f5c0d8;">
+                        <span style="color:#666;">1 – 2 cuotas</span>
+                        <span style="font-weight:700; color:#FF2D8A;">0% — Sin interés</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding:5px 0; border-bottom:1px solid #f5c0d8;">
+                        <span style="color:#666;">3 – 6 cuotas</span>
+                        <span style="font-weight:700; color:#FF2D8A;">1.9% mensual</span>
+                    </div>
+                    <div style="display:flex; justify-content:space-between; font-size:0.8rem; padding:5px 0;">
+                        <span style="color:#666;">7 o más cuotas</span>
+                        <span style="font-weight:700; color:#FF2D8A;">2.3% mensual</span>
+                    </div>
+                </div>
+
+                <div class="alerta-error" id="alerta-error"></div>
+
+                <div class="campo">
+                    <label for="monto-compra">Valor de la compra</label>
+                    <div class="prefijo-input">
+                        <span>$</span>
+                        <input type="number" id="monto-compra" placeholder="0" min="1000">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="num-cuotas">Número de cuotas</label>
+                    <select id="num-cuotas" onchange="calcularCuota()">
+                        <option value="1">1 cuota — 0% interés</option>
+                        <option value="2">2 cuotas — 0% interés</option>
+                        <option value="3">3 cuotas — 1.9% mensual</option>
+                        <option value="4">4 cuotas — 1.9% mensual</option>
+                        <option value="6">6 cuotas — 1.9% mensual</option>
+                        <option value="7">7 cuotas — 2.3% mensual</option>
+                        <option value="12">12 cuotas — 2.3% mensual</option>
+                        <option value="24">24 cuotas — 2.3% mensual</option>
+                        <option value="36">36 cuotas — 2.3% mensual</option>
+                    </select>
+                </div>
+
+                <div class="campo">
+                    <label for="desc-compra">Descripción de la compra</label>
+                    <input type="text" id="desc-compra" placeholder="Ej: Computador, ropa, viaje...">
+                </div>
+
+                <!-- RESUMEN DE CUOTA (se muestra dinámicamente) -->
+                <div class="resumen-cuota" id="resumen-cuota" style="display:none;">
+                    <div class="cuota-label">Pagarás cada mes</div>
+                    <div class="cuota-valor" id="valor-cuota-mensual">$0</div>
+                    <div class="cuota-label" id="resumen-detalle" style="margin-top:6px;"></div>
+                </div>
+
+                <button class="boton-op" id="btn-comprar" style="margin-top:16px;">Confirmar compra</button>
+            </div>
+
+            <!-- RESULTADO -->
+            <div class="resultado-exito" id="resultado-seccion">
+                <span class="check-icon">✅</span>
+                <h3>¡Compra aprobada!</h3>
+                <p>Tu compra fue procesada exitosamente.</p>
+                <div class="detalle-transaccion" id="detalle-compra"></div>
+                <a href="dashboard.html" class="btn-volver-inicio">Volver al inicio</a>
+                <button class="btn-nueva-op" onclick="nuevaCompra()">Hacer otra compra</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const sesionTc = JSON.parse(localStorage.getItem('sesionActiva'));
+        if (!sesionTc) window.location.href = 'ingreso.html';
+
+        const CUPO_INICIAL = 5000000;
+
+        function formatearCOP(num) {
+            return new Intl.NumberFormat('es-CO').format(Math.round(num));
+        }
+
+        function obtenerTasa(cuotas) {
+            if (cuotas <= 2) return 0;
+            if (cuotas <= 6) return 0.019;
+            return 0.023;
+        }
+
+        function calcularCuotaMensual(capital, tasa, n) {
+            if (tasa === 0) return capital / n;
+            return (capital * tasa) / (1 - Math.pow(1 + tasa, -n));
+        }
+
+        function calcularCuota() {
+            const monto = parseFloat(document.getElementById('monto-compra').value);
+            const cuotas = parseInt(document.getElementById('num-cuotas').value);
+            const resumen = document.getElementById('resumen-cuota');
+
+            if (!monto || monto < 1000) { resumen.style.display = 'none'; return; }
+
+            const tasa = obtenerTasa(cuotas);
+            const cuotaMensual = calcularCuotaMensual(monto, tasa, cuotas);
+            const totalPagar = cuotaMensual * cuotas;
+
+            document.getElementById('valor-cuota-mensual').textContent = '$' + formatearCOP(cuotaMensual);
+            document.getElementById('resumen-detalle').textContent =
+                `${cuotas} cuota${cuotas > 1 ? 's' : ''} · Total a pagar: $${formatearCOP(totalPagar)}` +
+                (tasa > 0 ? ` · Tasa: ${(tasa * 100).toFixed(1)}% mensual` : ' · Sin intereses');
+            resumen.style.display = 'block';
+        }
+
+        // Calcular cuando cambia el monto
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('monto-compra').addEventListener('input', calcularCuota);
+        });
+
+        function cargarDatosTarjeta() {
+            const datos = JSON.parse(localStorage.getItem('usuarioRegistrado'));
+            if (!datos) return;
+
+            const cupoUsado = datos.cupoUsado || 0;
+            const cupoDisponible = CUPO_INICIAL - cupoUsado;
+
+            document.getElementById('cupo-display').textContent = '$' + formatearCOP(cupoDisponible);
+            document.getElementById('tc-titular').textContent = (datos.nombre || '--').split(' ')[0].toUpperCase();
+            document.getElementById('tc-cupo-total').textContent = '$' + formatearCOP(CUPO_INICIAL);
+            document.getElementById('tc-numero').textContent =
+                'MP •••• •••• ' + (datos.documento || '0000').slice(-4);
+        }
+
+        document.getElementById('btn-comprar').addEventListener('click', function () {
+            const montoRaw = parseFloat(document.getElementById('monto-compra').value);
+            const cuotas = parseInt(document.getElementById('num-cuotas').value);
+            const descripcion = document.getElementById('desc-compra').value.trim() || 'Compra con tarjeta';
+            const alertaError = document.getElementById('alerta-error');
+
+            alertaError.style.display = 'none';
+
+            if (isNaN(montoRaw) || montoRaw < 1000) {
+                alertaError.textContent = 'El monto mínimo de compra es $1.000.';
+                alertaError.style.display = 'block';
+                return;
+            }
+
+            const datos = JSON.parse(localStorage.getItem('usuarioRegistrado'));
+            const cupoUsado = datos.cupoUsado || 0;
+            const cupoDisponible = CUPO_INICIAL - cupoUsado;
+
+            if (montoRaw > cupoDisponible) {
+                alertaError.textContent = `Cupo insuficiente. Tu cupo disponible es $${formatearCOP(cupoDisponible)}.`;
+                alertaError.style.display = 'block';
+                return;
+            }
+
+            const tasa = obtenerTasa(cuotas);
+            const cuotaMensual = calcularCuotaMensual(montoRaw, tasa, cuotas);
+            const totalPagar = cuotaMensual * cuotas;
+
+            // Registrar movimiento
+            datos.cupoUsado = cupoUsado + montoRaw;
+            if (!datos.movimientos) datos.movimientos = [];
+            datos.movimientos.push({
+                tipo: `Compra TC: ${descripcion}`,
+                monto: -montoRaw,
+                fecha: new Date().toLocaleDateString('es-CO'),
+                hora: new Date().toLocaleTimeString('es-CO', { hour: '2-digit', minute: '2-digit' }),
+                icono: '💳'
+            });
+            localStorage.setItem('usuarioRegistrado', JSON.stringify(datos));
+
+            const labelTasa = tasa === 0 ? 'Sin interés' : `${(tasa * 100).toFixed(1)}% mensual`;
+
+            document.getElementById('detalle-compra').innerHTML = `
+                <div class="detalle-fila"><span>Descripción</span><span>${descripcion}</span></div>
+                <div class="detalle-fila"><span>Valor compra</span><span style="font-weight:800;">$${formatearCOP(montoRaw)}</span></div>
+                <div class="detalle-fila"><span>No. de cuotas</span><span>${cuotas}</span></div>
+                <div class="detalle-fila"><span>Tasa de interés</span><span>${labelTasa}</span></div>
+                <div class="detalle-fila"><span>Cuota mensual</span><span style="color:#FF2D8A;font-weight:800;">$${formatearCOP(cuotaMensual)}</span></div>
+                <div class="detalle-fila"><span>Total a pagar</span><span>$${formatearCOP(totalPagar)}</span></div>
+                <div class="detalle-fila"><span>Cupo disponible</span><span>$${formatearCOP(CUPO_INICIAL - datos.cupoUsado)}</span></div>
+            `;
+
+            document.getElementById('form-seccion').style.display = 'none';
+            document.getElementById('resultado-seccion').style.display = 'block';
+        });
+
+        function nuevaCompra() {
+            document.getElementById('form-seccion').style.display = 'block';
+            document.getElementById('resultado-seccion').style.display = 'none';
+            document.getElementById('monto-compra').value = '';
+            document.getElementById('desc-compra').value = '';
+            document.getElementById('resumen-cuota').style.display = 'none';
+            cargarDatosTarjeta();
+        }
+
+        cargarDatosTarjeta();
+    </script>
+</body>
+</html>

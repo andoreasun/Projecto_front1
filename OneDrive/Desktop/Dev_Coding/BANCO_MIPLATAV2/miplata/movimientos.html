@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movimientos - Mi Plata</title>
+    <link rel="stylesheet" href="operaciones.css">
+</head>
+<body>
+    <header class="header-op" style="width:100%;">
+        <a href="dashboard.html" class="btn-volver">←</a>
+        <span class="titulo-op">📋 Mis movimientos</span>
+    </header>
+
+    <div class="saldo-mini">
+        <span class="saldo-mini-etiqueta">Saldo disponible</span>
+        <span class="saldo-mini-monto" id="saldo-mini">$0</span>
+    </div>
+
+    <div class="contenedor-form" style="padding-top:10px;">
+        <div id="lista-extracto" class="lista-extracto">
+            <!-- Generado por JS -->
+        </div>
+    </div>
+
+    <script>
+        const sesionEx = JSON.parse(localStorage.getItem('sesionActiva'));
+        if (!sesionEx) window.location.href = 'ingreso.html';
+
+        function formatearCOP(num) {
+            return new Intl.NumberFormat('es-CO').format(num);
+        }
+
+        const datos = JSON.parse(localStorage.getItem('usuarioRegistrado'));
+        const saldo = datos ? datos.saldo : 0;
+        document.getElementById('saldo-mini').textContent = '$' + formatearCOP(saldo);
+
+        const movimientos = datos && datos.movimientos ? datos.movimientos : [];
+        const contenedor = document.getElementById('lista-extracto');
+
+        if (movimientos.length === 0) {
+            contenedor.innerHTML = '<div class="sin-movimientos">No tienes movimientos registrados aún.</div>';
+        } else {
+            const todos = [...movimientos].reverse();
+            contenedor.innerHTML = todos.map(mov => {
+                const esEntrada = mov.monto > 0;
+                const claseDir = esEntrada ? 'entrada' : 'salida';
+                const signo = esEntrada ? '+' : '';
+                return `
+                    <div class="item-extracto">
+                        <div class="ext-icono ${claseDir}">${mov.icono || (esEntrada ? '⬇️' : '⬆️')}</div>
+                        <div class="ext-info">
+                            <div class="ext-tipo">${mov.tipo}</div>
+                            <div class="ext-fecha">${mov.fecha} · ${mov.hora}</div>
+                        </div>
+                        <div class="ext-monto ${claseDir}">
+                            ${signo}$${formatearCOP(Math.abs(mov.monto))}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+    </script>
+</body>
+</html>
