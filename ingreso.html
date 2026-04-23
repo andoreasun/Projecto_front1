@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión - Mi Plata</title>
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="ingreso.css">
+</head>
+<body>
+    <main id="pantalla-ingreso">
+        <div class="caja-formulario">
+            <div class="imagen-decorativa">
+                <img src="img/WhatsApp Image 2026-04-18 at 5.00.51 PM.jpeg" alt="Bienvenida Mi Plata">
+            </div>
+            <h2>Iniciar Sesión</h2>
+            <p class="subtitulo">Ingresa tus credenciales para continuar</p>
+
+            <div class="alerta-intentos" id="alerta-intentos">
+                Intentos de acceso: <span id="contador">0</span> de 3
+            </div>
+
+            <form id="formulario-login">
+                <div class="grupo-entrada">
+                    <label for="usuario">Usuario</label>
+                    <input type="text" id="usuario" placeholder="Ej: daniela_viv" required>
+                </div>
+                <div class="grupo-entrada">
+                    <label for="clave">Contraseña</label>
+                    <input type="password" id="clave" placeholder="......." required>
+                </div>
+                <button type="submit" class="boton-entrar">Entrar al Sistema</button>
+            </form>
+        </div>
+
+        <div class="enlace-ayuda">
+            <a href="#" id="btn-olvide-clave">¿Olvidaste tu clave?</a>
+            <p>¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a></p>
+        </div>
+    </main>
+
+    <!-- Modal recuperar contraseña -->
+    <div class="modal-overlay" id="modal-recuperar">
+        <div class="modal-caja">
+            <button class="modal-cerrar" id="modal-cerrar">✕</button>
+            <div class="modal-icono">🔑</div>
+            <h3>Recuperar contraseña</h3>
+            <p class="modal-desc">Ingresa tu número de documento registrado y te mostraremos una pista para recuperar tu acceso.</p>
+
+            <div id="paso-1">
+                <div class="grupo-entrada">
+                    <label for="doc-recuperar">Número de documento</label>
+                    <input type="text" id="doc-recuperar" placeholder="Ej: 1023456789">
+                </div>
+                <button class="boton-modal" id="btn-verificar-doc">Verificar</button>
+            </div>
+
+            <div id="paso-2" style="display:none;">
+                <div class="alerta-exito" id="mensaje-recuperar"></div>
+                <p class="modal-desc" style="margin-top:15px;">Tu nueva contraseña es: <strong id="nueva-clave-mostrar"></strong></p>
+                <button class="boton-modal" id="btn-ir-login">Ir al inicio de sesión</button>
+            </div>
+
+            <div class="alerta-error-modal" id="error-recuperar" style="display:none;">
+                No encontramos ninguna cuenta con ese documento.
+            </div>
+        </div>
+    </div>
+
+    <script src="logica-ingreso.js"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consignar - Mi Plata</title>
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="operaciones.css">
+</head>
+<body>
+    <header class="header-op" style="width:100%;">
+        <a href="dashboard.html" class="btn-volver">←</a>
+        <span class="titulo-op">💰 Consignar dinero</span>
+    </header>
+
+    <div class="saldo-mini">
+        <span class="saldo-mini-etiqueta">Saldo disponible</span>
+        <span class="saldo-mini-monto" id="saldo-mini">$0</span>
+    </div>
+
+    <div class="contenedor-form">
+        <div class="caja-form">
+            <!-- FORMULARIO -->
+            <div id="form-seccion">
+                <div class="icono-operacion">💰</div>
+                <h2 class="titulo-form">¿Cuánto quieres consignar?</h2>
+                <p class="desc-form">Ingresa el valor que deseas agregar a tu cuenta</p>
+
+                <div class="alerta-error" id="alerta-error"></div>
+
+                <div class="campo">
+                    <label for="monto">Monto a consignar</label>
+                    <div class="prefijo-input">
+                        <span>$</span>
+                        <input type="number" id="monto" placeholder="0" min="1000">
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="origen">Origen del dinero</label>
+                    <select id="origen">
+                        <option value="efectivo">Efectivo</option>
+                        <option value="cheque">Cheque</option>
+                        <option value="transferencia">Transferencia externa</option>
+                    </select>
+                </div>
+
+                <button class="boton-op" id="btn-consignar">Confirmar consignación</button>
+            </div>
+
+            <!-- RESULTADO -->
+            <div class="resultado-exito" id="resultado-seccion">
+                <span class="check-icon">✅</span>
+                <h3>¡Consignación exitosa!</h3>
+                <p>El dinero ya está disponible en tu cuenta.</p>
+                <div class="detalle-transaccion" id="detalle-retiro"></div>
+                <a href="dashboard.html" class="btn-volver-inicio">Volver al inicio</a>
+                <button class="btn-nueva-op" onclick="nuevaOperacion()">Hacer otra consignación</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="logica-operaciones.js"></script>
+    <script>
+        configurarOperacion({
+            tipo: 'Consignación',
+            icono: '💰',
+            esEntrada: true,
+            campoMonto: 'monto',
+            btnConfirmar: 'btn-consignar',
+            maxMonto: null,
+            detalleExtra: () => `<div class="detalle-fila"><span>Origen</span><span>${document.getElementById('origen').options[document.getElementById('origen').selectedIndex].text}</span></div>`
+        });
+    </script>
+</body>
+</html>

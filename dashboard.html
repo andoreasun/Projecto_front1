@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Plata - Inicio</title>
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header class="header-app">
+        <div class="header-contenido">
+            <div class="logo-header">MP</div>
+            <div class="saludo-header">
+                <span class="logo-texto">Mi Plata Banco</span>
+                <div class="saludo-linea">
+                    <span class="hola-texto">Hola,</span>
+                    <span class="nombre-usuario" id="nombre-header">Usuario</span>
+                </div>
+                <span class="detalle-cuenta">Cuenta activa • Último acceso 22 Abril</span>
+            </div>
+            <button class="btn-cerrar-sesion" id="btn-logout" title="Cerrar sesión">
+                <span>⎋</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- TARJETA DE SALDO -->
+    <section class="seccion-saldo">
+        <div class="tarjeta-saldo">
+            <div class="tipo-cuenta-badge" id="tipo-cliente-badge">Cuenta Básica</div>
+            <p class="etiqueta-saldo">Saldo disponible</p>
+            <div class="monto-principal">
+                <span class="moneda">$</span>
+                <span id="saldo-display">0</span>
+            </div>
+            <div class="info-cuenta">
+                <span>No. cuenta:</span>
+                <span id="num-cuenta">MP000000</span>
+            </div>
+            <button class="btn-ocultar-saldo" id="btn-toggle-saldo">👁 Ocultar saldo</button>
+        </div>
+    </section>
+
+    <!-- ACCIONES RÁPIDAS -->
+    <section class="seccion-acciones">
+        <h2 class="titulo-seccion">¿Qué quieres hacer?</h2>
+        <div class="grid-acciones">
+            <a href="retirar.html" class="tarjeta-accion">
+                <div class="icono-accion">💸</div>
+                <span>Retirar</span>
+            </a>
+            <a href="consignar.html" class="tarjeta-accion">
+                <div class="icono-accion">💰</div>
+                <span>Consignar</span>
+            </a>
+            <a href="transferir.html" class="tarjeta-accion">
+                <div class="icono-accion">↔️</div>
+                <span>Transferir</span>
+            </a>
+            <a href="movimientos.html" class="tarjeta-accion">
+                <div class="icono-accion">📋</div>
+                <span>Movimientos</span>
+            </a>
+            <a href="tarjeta.html" class="tarjeta-accion">
+                <div class="icono-accion">💳</div>
+                <span>Tarjeta</span>
+            </a>
+            <a href="perfil.html" class="tarjeta-accion">
+                <div class="icono-accion">👤</div>
+                <span>Perfil</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ÚLTIMOS MOVIMIENTOS -->
+    <section class="seccion-movimientos">
+        <div class="movimientos-header">
+            <h2 class="titulo-seccion">Últimos movimientos</h2>
+            <a href="movimientos.html" class="ver-todos">Ver todos →</a>
+        </div>
+        <div class="lista-movimientos" id="lista-movimientos">
+            <!-- Generado por JS -->
+        </div>
+    </section>
+
+    <script src="logica-dashboard.js"></script>
+</body>
+</html>

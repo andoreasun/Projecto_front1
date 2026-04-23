@@ -1,0 +1,275 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --rosa-principal: #FF2D8A;
+    --rosa-oscuro: #D4206F;
+    --rosa-claro: #fce4ef;
+    --vino: #7B1040;
+    --blanco: #ffffff;
+    --gradiente-header: linear-gradient(135deg, var(--rosa-principal) 0%, var(--rosa-oscuro) 50%, var(--vino) 100%);
+    --sombra-tarjeta: 0 8px 32px rgba(255, 45, 138, 0.15), 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+body, html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: var(--gradiente-header);
+    height: 100%;
+}
+
+.contenedor-bienvenida {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    color: var(--blanco);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.contenedor-bienvenida::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.08);
+    z-index: 0;
+}
+
+.contenedor-bienvenida::after {
+    content: '';
+    position: absolute;
+    bottom: -20%;
+    left: -5%;
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.06);
+    z-index: 0;
+}
+
+.logo-mp {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.15));
+    backdrop-filter: blur(10px);
+    color: white;
+    width: 90px;
+    height: 90px;
+    border-radius: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.4rem;
+    font-weight: 800;
+    margin: 0 auto 18px;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    position: relative;
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.logo-mp:hover {
+    transform: scale(1.08);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin: 0 0 8px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    position: relative;
+    z-index: 1;
+}
+
+.subtitulo {
+    margin-bottom: 45px;
+    opacity: 0.95;
+    font-size: 1.05rem;
+    font-weight: 300;
+    position: relative;
+    z-index: 1;
+}
+
+.lista-beneficios {
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+    z-index: 1;
+}
+
+.tarjeta-beneficio {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    padding: 18px;
+    margin-bottom: 14px;
+    text-align: left;
+    border: 1.5px solid rgba(255, 255, 255, 0.25);
+    transition: all 0.3s ease;
+    animation: slideInUp 0.6s ease-out both;
+}
+
+.tarjeta-beneficio:nth-child(1) { animation-delay: 0.1s; }
+.tarjeta-beneficio:nth-child(2) { animation-delay: 0.2s; }
+.tarjeta-beneficio:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes slideInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.tarjeta-beneficio:hover {
+    background: rgba(255, 255, 255, 0.18);
+    border-color: rgba(255, 255, 255, 0.35);
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+}
+
+.icono-fondo {
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), rgba(255, 255, 255, 0.15));
+    width: 50px;
+    height: 50px;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 16px;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.tarjeta-beneficio:hover .icono-fondo {
+    transform: scale(1.1);
+}
+
+.info-texto strong {
+    display: block;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin-bottom: 3px;
+}
+
+.info-texto p {
+    margin: 0;
+    font-size: 0.85rem;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.pie-bienvenida {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 40px;
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 300px;
+    animation: slideInUp 0.7s ease-out 0.4s both;
+}
+
+.btn-iniciar-sesion,
+.btn-regístrate {
+    display: block;
+    text-decoration: none;
+    padding: 16px 20px;
+    border-radius: 16px;
+    font-weight: 600;
+    font-size: 1.05rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-iniciar-sesion {
+    background: var(--blanco);
+    color: var(--rosa-principal);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.btn-iniciar-sesion::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 45, 138, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-iniciar-sesion:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+}
+
+.btn-iniciar-sesion:hover::before {
+    left: 100%;
+}
+
+.btn-regístrate {
+    background: transparent;
+    color: var(--blanco);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+}
+
+.btn-regístrate::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+    transition: left 0.5s ease;
+}
+
+.btn-regístrate:hover {
+    border-color: rgba(255, 255, 255, 0.7);
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.btn-regístrate:hover::before {
+    left: 100%;
+}
+
+.ayuda-texto {
+    font-size: 0.8rem;
+    opacity: 0.75;
+    margin-top: 16px;
+    font-weight: 400;
+}
+
+.seccion-intro, .tarjeta-beneficio, .pie-bienvenida {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.6s ease-out;
+}
+
+.mostrar-elemento {
+    opacity: 1;
+    transform: translateY(0);
+}
